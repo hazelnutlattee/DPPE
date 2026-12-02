@@ -577,7 +577,7 @@ export default function Welcome() {
                                     <h2>Applications worth a closer look</h2>
                                     <p>A selection from the scenario directory, ranked by how much access they request.</p>
                                 </div>
-                                <a href="#" className="dppe-btn-outline">View all 12 scenarios <span>→</span></a>
+                                <a href="/apps" className="dppe-btn-outline">View all 12 scenarios <span>→</span></a>
                             </div>
 
                             <div className="dppe-scenario-grid-new">

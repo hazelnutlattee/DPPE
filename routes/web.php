@@ -21,6 +21,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Permission Workbench Page
     Route::inertia('permission-workbench', 'permission-workbench')
         ->name('permission-workbench');
+
 });
 
+
+    // 12 Apps
+    Route::inertia('apps', 'apps')
+    ->name('apps');
 require __DIR__ . '/settings.php';
