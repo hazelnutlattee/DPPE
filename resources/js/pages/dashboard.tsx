@@ -1,5 +1,6 @@
 
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
 import {
     ArrowRight,
     BookOpen,
@@ -9,11 +10,24 @@ import {
     Sparkles,
     Clock3,
 } from 'lucide-react';
-import { dashboard } from '@/routes';
+import { dashboard, login } from '@/routes';
+import { getCurrentUser, type User } from '@/lib/auth';
 
 export default function Dashboard() {
-    const { auth } = usePage().props as any;
-    const user = auth?.user;
+    const [user, setUser] = useState<User | null>(null);
+    const [checking, setChecking] = useState(true);
+
+    useEffect(() => {
+        const currentUser = getCurrentUser();
+
+        if (!currentUser) {
+            router.visit(login());
+            return;
+        }
+
+        setUser(currentUser);
+        setChecking(false);
+    }, []);
 
     const stats = [
         {
@@ -42,6 +56,10 @@ export default function Dashboard() {
         },
     ];
 
+    if (checking || !user) {
+        return null;
+    }
+
     return (
         <>
             <Head title="Dashboard" />
@@ -60,7 +78,7 @@ export default function Dashboard() {
                         </div>
 
                         <h1 className="text-2xl font-bold md:text-3xl">
-                            Welcome back, {user?.name || 'User'}!
+                            Welcome back, {user.name}!
                         </h1>
 
                         <p className="mt-3 max-w-lg text-sm leading-relaxed text-pink-100 md:text-base">

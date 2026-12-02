@@ -1,14 +1,12 @@
 
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import {
-    BookOpen,
-    FolderGit2,
     Home,
     Info,
     LayoutGrid,
+    LogOut,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -20,7 +18,8 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, login } from '@/routes';
+import { logoutUser } from '@/lib/auth';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -41,13 +40,10 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'DPPE Repository',
-        href: 'https://github.com/hazelnutlattee/DPPE',
-        icon: FolderGit2,
-    },
-];
+function handleLogout() {
+    logoutUser();
+    router.visit('/');
+}
 
 export function AppSidebar() {
     return (
@@ -69,8 +65,19 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
+
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton
+                            onClick={handleLogout}
+                            tooltip="Logout"
+                        >
+                            <LogOut />
+                            <span>Logout</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
             </SidebarFooter>
         </Sidebar>
     );

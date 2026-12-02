@@ -1,8 +1,9 @@
 
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { dashboard, login, register } from '@/routes';
 import ThemeToggle from '@/components/ui/theme-toggle';
 import { useEffect, useState } from 'react';
+import { getCurrentUser, type User } from '@/lib/auth';
 
 const features = [
     {
@@ -72,11 +73,15 @@ const steps = [
 ];
 
 export default function Welcome() {
-    const { auth } = usePage().props as any;
-
+    const [user, setUser] = useState<User | null>(null);
     const [showNotice, setShowNotice] = useState(false);
 
     useEffect(() => {
+        // Check Local Storage login status
+        const currentUser = getCurrentUser();
+        setUser(currentUser);
+
+        // Check simulation notice
         const noticeAccepted = localStorage.getItem('dppe_notice_accepted');
 
         if (!noticeAccepted) {
@@ -181,7 +186,7 @@ export default function Welcome() {
                         <div className="dppe-nav-actions">
                             <ThemeToggle />
 
-                            {auth?.user ? (
+                            {user ? (
                                 <Link href={dashboard()} className="dppe-button">
                                     Dashboard <span>→</span>
                                 </Link>

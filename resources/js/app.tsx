@@ -12,22 +12,23 @@ const appName = import.meta.env.VITE_APP_NAME || 'DPPE';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-layout: (name) => {
-    switch (true) {
-        case name === 'welcome':
-        case name === 'about':
-            return null;
+    layout: (name) => {
+        switch (true) {
+            case name === 'welcome':
+            case name === 'about':
+            case name === 'apps':
+                return null;
 
-        case name.startsWith('auth/'):
-            return AuthLayout;
+            case name.startsWith('auth/'):
+                return AuthLayout;
 
-        case name.startsWith('settings/'):
-            return [AppLayout, SettingsLayout];
+            case name.startsWith('settings/'):
+                return [AppLayout, SettingsLayout];
 
-        default:
-            return AppLayout;
-    }
-},
+            default:
+                return AppLayout;
+        }
+    },
     strictMode: true,
     withApp(app) {
         return (
