@@ -21,6 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Permission Workbench Page
     Route::inertia('permission-workbench', 'permission-workbench')
         ->name('permission-workbench');
+    
 
 });
 
