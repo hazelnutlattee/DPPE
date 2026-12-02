@@ -1,7 +1,7 @@
+
 import { Head, Link, usePage } from '@inertiajs/react';
 import { dashboard, login, register } from '@/routes';
 import ThemeToggle from '@/components/ui/theme-toggle';
-import { useState, useEffect } from 'react';
 
 // FAQ Data
 const faqs = [
@@ -15,7 +15,7 @@ const faqs = [
     },
     {
         q: "How is the privacy risk level decided?",
-        a: "Risk levels are based on the sensitivity of the data being accessed. Camera, Microphone, Location, and Contacts are rated High because they can expose highly personal information."
+        a: "Risk levels are determined based on the sensitivity of the information accessed and its potential impact on user privacy. Camera, Microphone and Location are classified as High, while Notification Access is classified as Elevated."
     },
     {
         q: "Why does an app ask for a permission it does not seem to use?",
@@ -44,69 +44,27 @@ const permissionTypes = [
     {
         name: 'Camera',
         risk: 'High',
-        desc: 'Capture photos and record video at any time.',
-        note: 'Background access can capture your surroundings with no on-screen sign.'
+        desc: 'Allows the app to capture photos and record videos.',
+        note: 'May expose your surroundings and personal activities.'
     },
     {
         name: 'Microphone',
         risk: 'High',
-        desc: 'Record audio while the app is open or in the background.',
-        note: 'Audio can be captured without an obvious indicator.'
+        desc: 'Allows the app to record audio through your device microphone.',
+        note: 'May expose private conversations and surrounding sounds.'
     },
     {
         name: 'Location',
         risk: 'High',
-        desc: 'Read precise GPS coordinates, continuously.',
-        note: 'Reveals your home, workplace and daily routine over time.'
+        desc: 'Allows the app to access your current or precise location.',
+        note: 'May reveal your home, workplace and daily movements.'
     },
     {
-        name: 'Contacts',
-        risk: 'High',
-        desc: 'Read and upload your entire address book.',
-        note: 'Builds a profile of people who never agreed to it.'
-    },
-    {
-        name: 'Photos',
-        risk: 'High',
-        desc: 'Read your full photo and video library.',
-        note: 'Includes hidden metadata such as time, place and device.'
-    },
-    {
-        name: 'Storage',
-        risk: 'Moderate',
-        desc: 'Read and write files in shared device storage.',
-        note: 'Can expose documents and data saved by other apps.'
-    },
-    {
-        name: 'Sensors',
-        risk: 'Moderate',
-        desc: 'Access motion, gyroscope and step counters.',
-        note: 'Fingerprints your device and infers your activity.'
-    },
-    {
-        name: 'Calendar',
-        risk: 'Moderate',
-        desc: 'Read and change your calendar events.',
-        note: 'Exposes meetings, travel plans and personal appointments.'
-    },
-    {
-        name: 'Clipboard',
+        name: 'Notification Access',
         risk: 'Elevated',
-        desc: 'Read the contents of your clipboard.',
-        note: 'Copied passwords and codes can be captured silently.'
-    },
-    {
-        name: 'Device ID',
-        risk: 'Elevated',
-        desc: 'Read a persistent hardware identifier.',
-        note: 'Links your activity across apps even after a reset.'
-    },
-    {
-        name: 'Notifications',
-        risk: 'Low',
-        desc: 'Send push notifications at any time.',
-        note: 'Low risk, but often used for re-engagement pressure.'
-    },
+        desc: 'Allows the app to access notification content from your device.',
+        note: 'May expose private messages, personal information and verification codes.'
+    }
 ];
 
 export default function About() {
@@ -124,28 +82,37 @@ export default function About() {
 
                         <Link href="/" className="dppe-brand">
                             <span className="dppe-brand-icon">◈</span>
-
                             <span>
                                 DPPE
                                 <small>Digital Privacy Explorer</small>
                             </span>
                         </Link>
 
-                       <nav className="dppe-nav-links">
-    <Link href="/">Home</Link>
+                        <nav className="dppe-nav-links">
+                            <Link href="/">
+                                Home
+                            </Link>
 
-    <Link href="/#features">
-        Features
-    </Link>
+                            <Link href="/scenarios">
+                                Scenario Directory
+                            </Link>
 
-    <Link href="/#how-it-works">
-        How It Works
-    </Link>
+                            <Link href="/scenario-details">
+                                Scenario Details
+                            </Link>
 
-    <Link href="/about" className="active">
-        About & Help
-    </Link>
-</nav>
+                            <Link href="/permission-workbench">
+                                Permission Workbench
+                            </Link>
+
+                            <Link href="/my-reviews">
+                                My Reviews
+                            </Link>
+
+                            <Link href="/about" className="active">
+                                About & Help
+                            </Link>
+                        </nav>
 
                         <div className="dppe-nav-actions">
                             <ThemeToggle />
@@ -241,7 +208,10 @@ export default function About() {
                         </section>
 
                         {/* TEAM MEMBERS */}
-                        <section className="dppe-about-section" id="team-members">
+                        <section
+                            className="dppe-about-section"
+                            id="team-members"
+                        >
 
                             <div className="dppe-eyebrow-badge">
                                 OUR TEAM
@@ -288,8 +258,11 @@ export default function About() {
 
                         </section>
 
-                        {/* CREDITS */}
-                        <section className="dppe-about-section" id="credits">
+                        {/* TECHNOLOGY CREDITS */}
+                        <section
+                            className="dppe-about-section"
+                            id="credits"
+                        >
 
                             <div className="dppe-eyebrow-badge">
                                 TECHNOLOGY CREDITS
@@ -318,133 +291,121 @@ export default function About() {
 
                                 <div className="dppe-credit-card">
                                     <div className="dppe-credit-icon">🎨</div>
+                                    <h3>CSS3</h3>
+                                    <p>Custom Styling</p>
+                                </div>
+
+                                <div className="dppe-credit-card">
+                                    <div className="dppe-credit-icon">💨</div>
                                     <h3>Tailwind CSS</h3>
-                                    <p>CSS Framework</p>
+                                    <p>Utility-first CSS Framework</p>
                                 </div>
 
                             </div>
 
                         </section>
 
-                        {/* PERMISSION BASICS */}
-                        <section className="dppe-about-section">
+                        {/* INDICATOR RULES */}
+                        <section
+                            className="dppe-about-section"
+                            id="indicator-rules"
+                        >
 
                             <div className="dppe-eyebrow-badge">
-                                PERMISSION BASICS
+                                INDICATOR RULES
                             </div>
 
-                            <h2>How to read a permission request</h2>
+                            <h2>Understanding Risk Indicators</h2>
 
                             <p className="dppe-section-desc">
-                                A permission prompt is a trade: access in
-                                exchange for a feature. Four questions turn
-                                that prompt into a decision.
+                                Each permission is assigned a risk level based on
+                                the sensitivity of the information it can access
+                                and its potential impact on user privacy.
                             </p>
 
-                            <div className="dppe-guide-grid-2col">
+                            <div className="dppe-permission-guide-grid">
 
-                                <div className="dppe-guide-card">
-                                    <h3>1. Read the request in context</h3>
-                                    <p>
-                                        Prompts appear when a feature needs
-                                        them. If an app asks for everything
-                                        at first launch with no explanation,
-                                        treat it as a warning sign.
+                                {/* LOW RISK */}
+                                <div className="dppe-perm-guide-card">
+                                    <div className="dppe-pg-header">
+                                        <h3>Low Risk</h3>
+
+                                        <span className="dppe-pg-badge bg-low">
+                                            Low
+                                        </span>
+                                    </div>
+
+                                    <p className="dppe-pg-desc">
+                                        Access with minimal impact on personal privacy.
                                     </p>
+
+                                    <div className="dppe-pg-note">
+                                        <span className="dppe-note-dot"></span>
+                                        Limited access to non-sensitive information.
+                                    </div>
                                 </div>
 
-                                <div className="dppe-guide-card">
-                                    <h3>2. Match the request to the feature</h3>
-                                    <p>
-                                        A scanner needs a camera. A budgeting
-                                        app rarely needs your contacts. When
-                                        the link is unclear, the request is
-                                        probably broader than the feature
-                                        requires.
+                                {/* MODERATE RISK */}
+                                <div className="dppe-perm-guide-card">
+                                    <div className="dppe-pg-header">
+                                        <h3>Moderate Risk</h3>
+
+                                        <span className="dppe-pg-badge bg-moderate">
+                                            Moderate
+                                        </span>
+                                    </div>
+
+                                    <p className="dppe-pg-desc">
+                                        Access that may reveal certain device
+                                        or personal information.
                                     </p>
+
+                                    <div className="dppe-pg-note">
+                                        <span className="dppe-note-dot"></span>
+                                        Requires users to review why the access is needed.
+                                    </div>
                                 </div>
 
-                                <div className="dppe-guide-card">
-                                    <h3>3. Choose the narrowest option</h3>
-                                    <p>
-                                        Many systems offer "only while using",
-                                        "once" or approximate location. The
-                                        narrowest setting that still works
-                                        is the safest default.
+                                {/* ELEVATED RISK */}
+                                <div className="dppe-perm-guide-card">
+                                    <div className="dppe-pg-header">
+                                        <h3>Elevated Risk</h3>
+
+                                        <span className="dppe-pg-badge bg-elevated">
+                                            Elevated
+                                        </span>
+                                    </div>
+
+                                    <p className="dppe-pg-desc">
+                                        Access that may expose sensitive
+                                        personal information.
                                     </p>
+
+                                    <div className="dppe-pg-note">
+                                        <span className="dppe-note-dot"></span>
+                                        Users should carefully evaluate the permission.
+                                    </div>
                                 </div>
 
-                                <div className="dppe-guide-card">
-                                    <h3>4. Review and revoke later</h3>
-                                    <p>
-                                        Permissions are not permanent. Revisit
-                                        your device settings every few months
-                                        and remove access the app no longer
-                                        needs.
+                                {/* HIGH RISK */}
+                                <div className="dppe-perm-guide-card">
+                                    <div className="dppe-pg-header">
+                                        <h3>High Risk</h3>
+
+                                        <span className="dppe-pg-badge bg-high">
+                                            High
+                                        </span>
+                                    </div>
+
+                                    <p className="dppe-pg-desc">
+                                        Access that may expose highly sensitive
+                                        information or allow significant monitoring.
                                     </p>
-                                </div>
 
-                            </div>
-
-                            <h2 style={{ marginTop: '60px' }}>
-                                What the risk levels mean
-                            </h2>
-
-                            <p className="dppe-section-desc">
-                                Risk reflects how much a permission reveals
-                                about you and how difficult it is to undo
-                                once the access has been granted.
-                            </p>
-
-                            <div className="dppe-risk-grid-4col">
-
-                                <div className="dppe-risk-card border-low">
-                                    <span className="dppe-risk-badge bg-low">
-                                        Low
-                                    </span>
-                                    <h4>Minimal exposure</h4>
-                                    <p>
-                                        Little personal information is
-                                        revealed and the access is easy
-                                        to revoke, such as sending
-                                        notifications.
-                                    </p>
-                                </div>
-
-                                <div className="dppe-risk-card border-mod">
-                                    <span className="dppe-risk-badge bg-mod">
-                                        Moderate
-                                    </span>
-                                    <h4>Worth reviewing</h4>
-                                    <p>
-                                        Some device or file data is exposed,
-                                        usually limited to what a specific
-                                        feature needs to function.
-                                    </p>
-                                </div>
-
-                                <div className="dppe-risk-card border-elev">
-                                    <span className="dppe-risk-badge bg-elev">
-                                        Elevated
-                                    </span>
-                                    <h4>Limited personal access</h4>
-                                    <p>
-                                        Identifiers or clipboard content
-                                        can be read, which may be used to
-                                        link your activity over time.
-                                    </p>
-                                </div>
-
-                                <div className="dppe-risk-card border-high">
-                                    <span className="dppe-risk-badge bg-high">
-                                        High
-                                    </span>
-                                    <h4>Broad personal access</h4>
-                                    <p>
-                                        Camera, microphone, precise location,
-                                        contacts or your full photo library
-                                        — content that is hard to take back.
-                                    </p>
+                                    <div className="dppe-pg-note">
+                                        <span className="dppe-note-dot"></span>
+                                        Requires careful consideration before granting access.
+                                    </div>
                                 </div>
 
                             </div>
@@ -460,12 +421,11 @@ export default function About() {
                                 PERMISSION GUIDE
                             </div>
 
-                            <h2>Every permission type in the explorer</h2>
+                            <h2>Four Key Permission Types</h2>
 
                             <p className="dppe-section-desc">
-                                These eleven permissions are the building
-                                blocks of every scenario. Each one lists
-                                what the app can do and why it matters.
+                                Explore four important permissions that may affect
+                                your privacy when using mobile applications.
                             </p>
 
                             <div className="dppe-permission-guide-grid">
@@ -570,6 +530,7 @@ export default function About() {
                 {/* FOOTER */}
                 <footer className="dppe-footer">
                     <div className="dppe-footer-inner">
+
                         {/* Column 1: Brand & Description */}
                         <div className="dppe-footer-brand">
                             <Link href="/" className="dppe-brand">
@@ -579,6 +540,7 @@ export default function About() {
                                     <small>Digital Privacy Explorer</small>
                                 </span>
                             </Link>
+
                             <p>
                                 A transparency platform that explains the permission
                                 requests behind everyday mobile apps — what each
@@ -606,6 +568,10 @@ export default function About() {
                                 Permission guide
                             </Link>
 
+                            <Link href="/about#indicator-rules">
+                                Indicator rules
+                            </Link>
+
                             <Link href="/about#faq">
                                 Frequently asked questions
                             </Link>
@@ -614,28 +580,41 @@ export default function About() {
                         {/* Column 4: Risk Levels */}
                         <div className="dppe-footer-risk-levels">
                             <strong>RISK LEVELS</strong>
+
                             <div className="dppe-risk-item">
-                                <span className="dot dot-low"></span> Low — minimal exposure
+                                <span className="dot dot-low"></span>
+                                Low — minimal exposure
                             </div>
+
                             <div className="dppe-risk-item">
-                                <span className="dot dot-moderate"></span> Moderate — worth reviewing
+                                <span className="dot dot-moderate"></span>
+                                Moderate — worth reviewing
                             </div>
+
                             <div className="dppe-risk-item">
-                                <span className="dot dot-elevated"></span> Elevated — limited access
+                                <span className="dot dot-elevated"></span>
+                                Elevated — limited access
                             </div>
+
                             <div className="dppe-risk-item">
-                                <span className="dot dot-high"></span> High — broad personal access
+                                <span className="dot dot-high"></span>
+                                High — broad personal access
                             </div>
                         </div>
+
                     </div>
 
                     {/* Bottom Section */}
                     <div className="dppe-footer-bottom">
-                        <span>© {new Date().getFullYear()} DPPE · Digital Privacy Explorer.</span>
-                        <span>All applications shown are fictional and created for demonstration purposes.</span>
+                        <span>
+                            © {new Date().getFullYear()} DPPE · Digital Privacy Explorer.
+                        </span>
+
+                        <span>
+                            All applications shown are fictional and created for demonstration purposes.
+                        </span>
                     </div>
                 </footer>
-
 
             </div>
         </>
