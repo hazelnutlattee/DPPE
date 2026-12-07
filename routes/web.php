@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PermissionReviewController;
+use Inertia\Inertia;
 
 // Home Page
 Route::inertia('/', 'welcome')->name('home');
@@ -28,5 +29,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::delete('/permission-reviews/{id}', [PermissionReviewController::class, 'destroy']);
 });
+
+Route::get('/scenario-details/{id}', function ($id){
+    return Inertia::render('scenario-details',['id' => $id]);
+})->name('scenario-details');
 
 require __DIR__ . '/settings.php';
