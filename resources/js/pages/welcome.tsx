@@ -5,52 +5,6 @@ import ThemeToggle from '@/components/ui/theme-toggle';
 import { useEffect, useState } from 'react';
 import { getCurrentUser, type User } from '@/lib/auth';
 
-const features = [
-    {
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-                <line x1="8" y1="6" x2="21" y2="6"></line>
-                <line x1="8" y1="12" x2="21" y2="12"></line>
-                <line x1="8" y1="18" x2="21" y2="18"></line>
-                <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-        ),
-        title: 'Plain-language breakdowns',
-        description: 'Every request is explained twice — what the app can do, and why it matters for your privacy.',
-    },
-    {
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                <path d="M2 12h20"></path>
-            </svg>
-        ),
-        title: 'Risk scoring',
-        description: 'Each permission and each application carries a clear risk level, from low through to high.',
-    },
-    {
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-        ),
-        title: 'Combined filtering',
-        description: 'Search by name and filter by category or by the exact permission an application requests.',
-    },
-    {
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-        ),
-        title: 'Community reviews',
-        description: 'Submit your own privacy notes and follow their review status from your personal dashboard.',
-    },
-];
-
 const steps = [
     {
         number: '01',
@@ -239,12 +193,6 @@ export default function Welcome() {
                                         Learn More
                                     </a>
                                 </div>
-
-                                <div className="dppe-hero-note">
-                                    <span>✓</span>
-                                    Make informed decisions. Stay privacy-aware.
-                                </div>
-
                             </div>
                         </div>
                     </section>
@@ -323,49 +271,7 @@ export default function Welcome() {
                                     may access and identify potential privacy
                                     concerns.
                                 </p>
-
-                                <a href="#features" className="dppe-text-link">
-                                    Discover what DPPE offers <span>→</span>
-                                </a>
-
                             </div>
-                        </div>
-                    </section>
-
-                    {/* WHAT THE EXPLORER DOES */}
-                    <section className="dppe-section dppe-features-new" id="features">
-                        <div className="dppe-section-inner">
-
-                            <div className="dppe-features-header">
-                                <div className="dppe-eyebrow-badge">
-                                    WHAT THE EXPLORER DOES
-                                </div>
-
-                                <h2>
-                                    A clear view of every permission request
-                                </h2>
-
-                                <p>
-                                    Instead of a wall of technical warnings,
-                                    each scenario shows the four permissions
-                                    an app asks for, what that access actually
-                                    allows, and how much it exposes about you.
-                                </p>
-                            </div>
-
-                            <div className="dppe-features-grid-new">
-                                {features.map((feature, index) => (
-                                    <article className="dppe-feature-card" key={index}>
-                                        <div className="dppe-feature-icon-box">
-                                            {feature.icon}
-                                        </div>
-
-                                        <h3>{feature.title}</h3>
-                                        <p>{feature.description}</p>
-                                    </article>
-                                ))}
-                            </div>
-
                         </div>
                     </section>
 
@@ -496,7 +402,7 @@ export default function Welcome() {
                             </Link>
 
                             <Link href="/about#faq">
-                                Frequently asked questions
+                                FAQs
                             </Link>
                         </div>
 
@@ -531,11 +437,6 @@ export default function Welcome() {
                     <div className="dppe-footer-bottom">
                         <span>
                             © {new Date().getFullYear()} DPPE · Digital Privacy Explorer.
-                        </span>
-
-                        <span>
-                            All applications shown are fictional and created
-                            for demonstration purposes.
                         </span>
                     </div>
 

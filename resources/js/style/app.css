@@ -184,20 +184,27 @@
 .dppe-hero-inner {
     width: min(1160px, calc(100% - 48px));
     margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 0.95fr;
+    justify-content: center;
+    display: flex;
     align-items: center;
-    gap: 65px;
 }
 
 .dppe-hero-content {
     position: relative;
     z-index: 2;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .dppe-eyebrow {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 9px;
     margin-bottom: 23px;
     color: var(--dppe-blue);
@@ -216,13 +223,15 @@
 }
 
 .dppe-hero h1 {
-    max-width: 590px;
-    margin: 0;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
     color: var(--dppe-navy);
-    font-size: clamp(40px, 5vw, 57px);
+    font-size: clamp(40px, 5vw, 64px);
     line-height: 1.12;
     font-weight: 800;
     letter-spacing: -2.8px;
+    text-align: center;
 }
 
 /* =========================================
@@ -257,18 +266,22 @@
 }
 
 .dppe-hero-description {
-    max-width: 500px;
-    margin: 25px 0 30px;
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto 30px;
     color: #68758b;
     font-size: 15px;
     line-height: 1.9;
+    text-align: center;
 }
 
 .dppe-hero-buttons {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 13px;
+    margin: 0 auto;
 }
 
 .dppe-hero-buttons .dppe-button {
@@ -319,327 +332,6 @@
 }
 
 /* =========================================
-   CAMSHIELD SCANNER
-========================================= */
-
-.dppe-preview-area {
-    position: relative;
-    min-height: 490px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.dppe-orbit {
-    position: absolute;
-    border: 1px solid rgba(77, 125, 238, 0.12);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.orbit-one {
-    width: 450px;
-    height: 450px;
-    animation: dppe-rotate 35s linear infinite;
-}
-
-.orbit-two {
-    width: 365px;
-    height: 365px;
-    border-style: dashed;
-    animation: dppe-rotate 50s linear infinite reverse;
-}
-
-/* =========================================
-   SCANNER CARD -DARK MODE
-========================================= */
-
-.dppe-scanner-card {
-    position: relative;
-    z-index: 2;
-    width: min(100%, 390px);
-    padding: 24px;
-    border: 1px solid #e7edf7;
-    border-radius: 19px;
-    background: #ffffff;
-    box-shadow:
-        0 25px 65px rgba(37, 67, 125, 0.12),
-        0 5px 15px rgba(37, 67, 125, 0.04);
-    animation: dppe-float 5s ease-in-out infinite;
-    overflow: hidden; 
-}
-
-/* =========================================
-   SCAN LINE
-========================================= */
-
-.dppe-scan-line {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #00ff88, transparent);
-    box-shadow: 0 0 15px 2px rgba(0, 255, 136, 0.6);
-    animation: dppe-scan 3s linear infinite;
-    z-index: 10;
-    pointer-events: none;
-}
-
-.dppe-scan-line::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 60px;
-    background: linear-gradient(to bottom, rgba(0, 255, 136, 0.15), transparent);
-    transform: translateY(100%);
-}
-
-.dppe-floating-label {
-    position: absolute;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 15px;
-    border: 1px solid #e9eef7;
-    border-radius: 11px;
-    color: #44516a;
-    background: white;
-    box-shadow: 0 10px 30px rgba(37, 67, 125, 0.1);
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.label-top {
-    top: 25px;
-    right: -5px;
-    animation: dppe-note-float 4s ease-in-out infinite;
-}
-
-.label-icon {
-    color: #e4a52c;
-    font-size: 15px;
-}
-
-.label-status {
-    padding: 4px 7px;
-    border-radius: 20px;
-    color: #169d6a;
-    background: #e7f9f1;
-    font-size: 9px;
-}
-
-.dppe-scanner-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.dppe-app-identity {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.dppe-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-}
-
-.dppe-title-row strong {
-    color: #14213d; 
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.dppe-badge-risk {
-    padding: 4px 10px;
-    border-radius: 20px;
-    color: #dc2626;
-    background: #fee2e2;
-    border: 1px solid #fecaca;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.dppe-app-icon-shield {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    color: white;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    flex-shrink: 0;
-}
-
-.dppe-app-icon-shield svg {
-    width: 24px;
-    height: 24px;
-}
-
-.dppe-scanner-divider {
-    height: 1px;
-    margin: 20px 0;
-    background: #edf0f6;
-}
-
-.dppe-permission-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.dppe-permission-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 0;
-    border-bottom: 1px solid #edf0f6;
-}
-
-.dppe-permission-item:last-child {
-    border-bottom: none;
-}
-
-.dppe-permission-name {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex: 1;
-}
-
-.permission-icon {
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.permission-icon svg {
-    width: 18px;
-    height: 18px;
-}
-
-.dppe-permission-name strong {
-    color: #1e293b;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.dppe-risk-indicator {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 50%;
-    max-width: 200px;
-}
-
-.dppe-risk-bar-track {
-    flex: 1;
-    height: 4px;
-    background: #e2e8f0;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.dppe-risk-bar-fill {
-    width: 100%;
-    height: 100%;
-    background: #dc2626;
-    border-radius: 4px;
-}
-
-.dppe-risk-label {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: 500;
-    min-width: 25px;
-}
-
-.dppe-scanner-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-}
-
-.dppe-footer-warning {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #dc2626;
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.dppe-footer-warning svg {
-    width: 14px;
-    height: 14px;
-}
-
-.dppe-view-link {
-    color: #2563eb;
-    font-size: 11px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.dppe-view-link:hover {
-    color: #1d4ed8;
-}
-
-/* =========================================
-   FLOATING NOTE
-========================================= */
-
-.dppe-floating-note {
-    position: absolute;
-    z-index: 4;
-    bottom: -25px;
-    left: -25px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 16px;
-    border: 1px solid #e8edf5;
-    border-radius: 12px;
-    background: white;
-    box-shadow: 0 10px 30px rgba(37, 67, 125, 0.1);
-    animation: dppe-note-float 4.5s ease-in-out infinite reverse;
-}
-
-.dppe-note-icon {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    color: #16a56e;
-    background: #e6f8f0;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.dppe-floating-note strong {
-    display: block;
-    color: #3d4a62;
-    font-size: 10px;
-}
-
-.dppe-floating-note small {
-    display: block;
-    margin-top: 4px;
-    color: #9ca6b5;
-    font-size: 9px;
-}
-
-/* =========================================
    STATISTIC SECTION
 ========================================= */
 
@@ -651,9 +343,11 @@
 .dppe-stats-box-inner {
     width: min(1160px, calc(100% - 48px));
     margin: auto;
-    display: grid;
+    display: flex;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    justify-content: center;
+    align-items: center;
 }
 
 .dppe-stat-card {
@@ -1129,7 +823,7 @@
 ========================================= */
 
 .dppe-how {
-    background: #f8faff;
+    background: linear-gradient(180deg, #fbfcff 0%, #f5f8ff 100%);
 }
 
 .dppe-steps {
@@ -1173,6 +867,7 @@
     line-height: 1.9;
 }
 
+
 /* =========================================
    CTA SECTION
 ========================================= */
@@ -1186,11 +881,11 @@
     position: relative;
     width: min(950px, 100%);
     margin: auto;
-    padding: 50px 50px;
+    padding: 50px;
     border-radius: 20px;
-    background: #1e293b; 
+    background: var(--cta-bg);
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-lg);
 }
 
 .dppe-cta-glow {
@@ -1199,7 +894,12 @@
     right: -10%;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(139, 92, 246, 0.2) 40%, transparent 70%);
+    background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.4) 0%,
+        rgba(139, 92, 246, 0.2) 40%,
+        transparent 70%
+    );
     filter: blur(60px);
     z-index: 1;
     pointer-events: none;
@@ -1214,9 +914,9 @@
 .dppe-cta-badge {
     display: inline-block;
     padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-hover);
     border-radius: 20px;
-    color: #e2e8f0;
+    color: var(--cta-badge);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -1226,7 +926,7 @@
 
 .dppe-cta h2 {
     margin: 0 0 16px 0;
-    color: #ffffff;
+    color: var(--cta-title);
     font-size: clamp(26px, 3.5vw, 36px);
     line-height: 1.2;
     font-weight: 700;
@@ -1236,7 +936,7 @@
 .dppe-cta p {
     max-width: 550px;
     margin: 0 0 28px 0;
-    color: #94a3b8;
+    color: var(--cta-text);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -1253,8 +953,8 @@
     align-items: center;
     gap: 10px;
     padding: 12px 22px;
-    background: #ffffff;
-    color: #0f172a;
+    background: var(--cta-button-bg);
+    color: var(--cta-button-text);
     border-radius: 30px;
     font-size: 13px;
     font-weight: 700;
@@ -1263,7 +963,7 @@
 }
 
 .dppe-cta-btn-white:hover {
-    background: #f1f5f9;
+    filter: brightness(0.95);
     transform: translateY(-2px);
 }
 
@@ -1280,8 +980,8 @@
     align-items: center;
     padding: 12px 22px;
     background: transparent;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--cta-outline);
+    border: 1px solid var(--border-hover);
     border-radius: 30px;
     font-size: 13px;
     font-weight: 600;
@@ -1290,8 +990,7 @@
 }
 
 .dppe-cta-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: var(--bg-secondary);
     transform: translateY(-2px);
 }
 
@@ -1480,9 +1179,11 @@
     .dppe-login { font-size: 11px; }
     .dppe-nav-actions .dppe-button { min-height: 38px; padding: 0 12px; font-size: 11px; }
     .dppe-hero { padding: 65px 0 70px; }
-    .dppe-hero-inner { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 30px; }
-    .dppe-hero h1 { font-size: clamp(37px, 10vw, 48px); letter-spacing: -1.8px; }
-    .dppe-hero-description { font-size: 13px; }
+    .dppe-hero-inner { width: calc(100% - 36px); }
+    .dppe-hero-content { max-width: 100%;}
+    .dppe-hero h1 { font-size: clamp(37px, 10vw, 48px); letter-spacing: -1.8px; text-align: center;}
+    .dppe-hero-description { font-size: 13px; text-align: center;}
+    .dppe-hero-buttons {justify-content:  center;}
     .dppe-preview-area { min-height: 440px; }
     .dppe-scanner-card { width: min(100%, 370px); padding: 20px; }
     .orbit-one { width: 370px; height: 370px; }
@@ -1609,7 +1310,7 @@
 :root[data-theme="dark"] .dppe-about,
 :root[data-theme="dark"] .dppe-scenarios,
 :root[data-theme="dark"] .dppe-cta-section { background: #111827; }
-:root[data-theme="dark"] .dppe-how { background: #172235; }
+:root[data-theme="dark"] .dppe-how { background: #111827; }
 
 /* About card */
 :root[data-theme="dark"] .dppe-about-card { background: linear-gradient(145deg, #263958, #1c2b44); border-color: #394862; }
@@ -1869,7 +1570,7 @@
     color: var(--dppe-navy);
 }
 
-.dppe-about-hero p, .dppe-section-desc {
+.dppe-about-hero p {
     font-size: 16px;
     color: var(--dppe-muted);
     line-height: 1.6;

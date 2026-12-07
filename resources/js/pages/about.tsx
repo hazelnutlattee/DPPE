@@ -481,12 +481,6 @@ export default function About() {
 
                             <h2>Frequently Asked Questions</h2>
 
-                            <p className="dppe-section-desc">
-                                Short answers to the questions people ask
-                                most often about app permissions and how
-                                this explorer works.
-                            </p>
-
                             <div className="dppe-faq-list">
 
                                 {faqs.map((faq, index) => (
@@ -573,7 +567,7 @@ export default function About() {
                             </Link>
 
                             <Link href="/about#faq">
-                                Frequently asked questions
+                                FAQs
                             </Link>
                         </div>
 

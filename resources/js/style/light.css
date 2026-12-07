@@ -28,6 +28,15 @@
     --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.10);
 
     --glow-primary: 0 0 15px rgba(59, 130, 246, 0.12);
+
+        /* CTA Section */
+    --cta-bg: #EFF6FF;
+    --cta-title: #0F172A;
+    --cta-text: #475569;
+    --cta-badge: #334155;
+    --cta-button-bg: #3B82F6;
+    --cta-button-text: #FFFFFF;
+    --cta-outline: #334155;
 }
 
 /* Bootstrap Integration */
@@ -45,3 +54,4 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
 }
+
