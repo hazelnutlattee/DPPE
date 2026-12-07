@@ -17,6 +17,7 @@ void createInertiaApp({
             case name === 'welcome':
             case name === 'about':
             case name === 'apps':
+            case name === 'scenario-details':
                 return null;
 
             case name.startsWith('auth/'):
