@@ -93,12 +93,8 @@ export default function About() {
                                 Home
                             </Link>
 
-                            <Link href="/scenarios">
+                            <Link href="/apps">
                                 Scenario Directory
-                            </Link>
-
-                            <Link href="/scenario-details">
-                                Scenario Details
                             </Link>
 
                             <Link href="/permission-workbench">
@@ -546,7 +542,7 @@ export default function About() {
                         <div className="dppe-footer-links">
                             <strong>EXPLORE</strong>
                             <Link href="/">Home</Link>
-                            <Link href="/#featured-scenarios">Scenario directory</Link>
+                            <Link href="/#apps">Scenario directory</Link>
                             <Link href="/#reviews">My reviews</Link>
                         </div>
 

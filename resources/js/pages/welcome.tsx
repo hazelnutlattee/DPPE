@@ -116,12 +116,8 @@ export default function Welcome() {
                                 Home
                             </Link>
 
-                            <Link href="/scenarios">
+                            <Link href="/apps">
                                 Scenario Directory
-                            </Link>
-
-                            <Link href="/scenario-details">
-                                Scenario Details
                             </Link>
 
                             <Link href="/permission-workbench">
@@ -380,7 +376,7 @@ export default function Welcome() {
                                 Home
                             </Link>
 
-                            <Link href="/scenarios">
+                            <Link href="/apps">
                                 Scenario directory
                             </Link>
 

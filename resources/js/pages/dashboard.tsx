@@ -88,7 +88,7 @@ export default function Dashboard() {
                         </p>
 
                         <Link
-                            href="/#featured-scenarios"
+                            href="/apps"
                             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#800F35] shadow-sm transition hover:bg-pink-50"
                         >
                             Explore Scenarios

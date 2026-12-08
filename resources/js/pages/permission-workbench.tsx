@@ -1,7 +1,11 @@
-import { Head, router } from '@inertiajs/react'; //tukar hok ni se tambah router
-import { useEffect, useState } from 'react'; //tukar hok ni se tambah useEffect untuk load senarai review yang telah disimpan
+import { Head, router } from '@inertiajs/react'; 
+import { useEffect, useState } from 'react'; 
+import { getCurrentUser } from '@/lib/auth'; // 1. IMPORT FUNGSI AUTH
 
 export default function PermissionWorkbench() {
+    // 2. TAMBAH STATE UNTUK CHECK AUTH
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
     const [choices, setChoices] = useState({
         permission1: '',
         permission2: '',
@@ -10,7 +14,7 @@ export default function PermissionWorkbench() {
     });
 
     const [message, setMessage] = useState('');
-    const [reviews, setReviews] = useState< //identify ID bagi setiap review
+    const [reviews, setReviews] = useState<
         {
             id: number;
             permission1: string;
@@ -20,10 +24,21 @@ export default function PermissionWorkbench() {
         }[]
     >([]);
 
-    useEffect(() => { //untuk mintak senarai review yang dah di store 
-        fetch('/my-reviews')
-            .then((response) => response.json())
-            .then((data) => setReviews(data));
+    // 3. KEMASKINI useEffect UNTUK CHECK LOGIN DULU
+    useEffect(() => {
+        const currentUser = getCurrentUser();
+
+        if (!currentUser) {
+            // Jika tiada user, tendang ke page login/dashboard
+            router.visit('/dashboard'); 
+        } else {
+            // Jika ada user, benarkan page load dan ambil data review
+            setIsAuthenticated(true);
+
+            fetch('/my-reviews')
+                .then((response) => response.json())
+                .then((data) => setReviews(data));
+        }
     }, []);
 
     const permissions = [
@@ -45,22 +60,21 @@ export default function PermissionWorkbench() {
         }
     }
 
-    //tambah hok ni untuk display review message
     const saveReview = () => {
-    if (completed !== 4) {
-        alert('Please complete all four choices first.');
-        return;
-    }
+        if (completed !== 4) {
+            alert('Please complete all four choices first.');
+            return;
+        }
 
-            router.post('/permission-reviews', choices, { //hok ni once dah tekan save review nanti pop up message "Review saved successfully!"
-        onSuccess: () => {
-            setMessage('Review saved successfully!');
+        router.post('/permission-reviews', choices, {
+            onSuccess: () => {
+                setMessage('Review saved successfully!');
 
-            fetch('/my-reviews')
-                .then((response) => response.json())
-                .then((data) => setReviews(data));
-        },
-    });
+                fetch('/my-reviews')
+                    .then((response) => response.json())
+                    .then((data) => setReviews(data));
+            },
+        });
     };
 
     function selectChoice(
@@ -75,6 +89,17 @@ export default function PermissionWorkbench() {
         setMessage('');
     }
 
+    // 4. TAMBAH CHECK INI SEBELUM RETURN UI ASAL
+    // Kalau belum disahkan (masih checking), tunjuk loading screen sekejap
+    if (!isAuthenticated) {
+        return (
+            <div className="flex h-screen items-center justify-center">
+                <p>Checking authentication...</p>
+            </div>
+        );
+    }
+
+    // --- UI ASAL ANDA BERMULA DI SINI ---
     return (
         <>
             <Head title="Permission Workbench" />
@@ -165,7 +190,6 @@ export default function PermissionWorkbench() {
                     Check Choices
                 </button>
 
-                {/*tambah button hok ni untuk save review*/}
                 <button
                     onClick={saveReview}
                     className="w-fit rounded-md bg-blue-600 px-5 py-2 text-white"
@@ -179,21 +203,20 @@ export default function PermissionWorkbench() {
                     </div>
                 )}
 
-                {/*display the review from the database*/}
                 <div className="rounded-xl border p-4">
                     <h2 className="mb-4 text-lg font-bold">My Reviews</h2>
 
                     {reviews.length === 0 ? (
                         <p>No reviews saved yet.</p>
                     ) : (
-                        reviews.map((review) => ( //display the review from the database
+                        reviews.map((review) => (
                             <div key={review.id} className="mb-3 rounded-md border p-3">
                                 <p>Location: {review.permission1}</p>
                                 <p>Camera: {review.permission2}</p>
                                 <p>Microphone: {review.permission3}</p>
                                 <p>Notifications: {review.permission4}</p>
 
-                                <button //delete review hok ni
+                                <button
                                     onClick={() => {
                                         if (window.confirm('Are you sure you want to delete this review?')) {
                                             router.delete(`/permission-reviews/${review.id}`, {
